@@ -1,10 +1,6 @@
-export default function escapeHtml(name: String): String {
-
-  const safeName = name
+export default function escapeHtml(name: string): string {
+  return name
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-
-  return safeName;
-
 }
