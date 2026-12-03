@@ -28,18 +28,18 @@ export default async function getUser(username: string): Promise<UserExtended | 
       });
     }
   } catch (e) {
-
     if (!(e instanceof OsuJSUnexpectedResponseError)) {
-      return null;
-    }
-
-    const htmlError = e.response().status;
-
-    if (htmlError === 404) {
-      return null;
-    } else {
-      log("WARN", `HTTP ${ htmlError } error in osu! API request`);
+      log("WARN", `osu! API request failed: ${ e instanceof Error ? e.message : String(e) }`);
       return undefined;
     }
+
+    const status = e.response().status;
+
+    if (status === 404) {
+      return null;
+    }
+
+    log("WARN", `HTTP ${ status } error in osu! API request`);
+    return undefined;
   }
 }
